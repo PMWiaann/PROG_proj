@@ -1,4 +1,6 @@
 #include "Color.hpp"
+#include <string>
+#include <sstream>
 
 namespace prog {
     Color::Color() {
@@ -25,6 +27,20 @@ namespace prog {
         this->r = (rgb_value) r;
         this->g = (rgb_value) g;
         this->b = (rgb_value) b;
+    }
+
+    Color::Color(std::string s){
+        int red, green, blue;
+        s = s.substr(1);
+        std::istringstream(s.substr(0,2)) >> std::hex >> red;
+
+        std::istringstream(s.substr(2,2)) >> std::hex >> green;
+
+        std::istringstream(s.substr(4,2)) >> std::hex >> blue;
+
+        this->r = red;
+        this->g = green;
+        this->b = blue;
     }
 
     rgb_value Color::red() const{             

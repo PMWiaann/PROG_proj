@@ -1,5 +1,6 @@
 #ifndef __prog_Color_hpp__
 #define __prog_Color_hpp__
+#include <string>
 
 namespace prog
 {
@@ -15,6 +16,7 @@ namespace prog
       Color(const Color& c);                        //another copy constructor
       Color(rgb_value r, rgb_value g, rgb_value b);
       Color(int r, int g, int b);
+      Color(std::string s);
 
 
       rgb_value red() const;

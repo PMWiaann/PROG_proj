@@ -100,6 +100,19 @@ namespace prog {
                 rotate_right();
                 continue;
             }
+            if(command == "xpm2_open"){
+                clear_image_if_any();
+                string fname;
+                input >> fname;
+                image = loadFromXPM2(fname);
+                continue;
+            }
+            if(command == "xpm2_save"){
+                string fname;
+                input >> fname;
+                saveToXPM2(fname,image);
+                continue;
+            }
 
         }
     }

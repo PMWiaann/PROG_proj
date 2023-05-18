@@ -58,8 +58,6 @@ namespace prog
     return img[y][x];
   }
 
-
-
   void Image::changeColour(int x, int y, Color color){
       img[y][x] = color;
   }
