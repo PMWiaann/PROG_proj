@@ -27,7 +27,10 @@ namespace prog
       rgb_value& green();
       rgb_value& blue();
 
-       bool operator==(Color a);
+      bool operator==(Color a);
+
+
+      
   };
 }
 #endif

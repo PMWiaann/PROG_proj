@@ -43,6 +43,7 @@ namespace prog {
         this->b = blue;
     }
 
+
     rgb_value Color::red() const{             
         return r;
     }
