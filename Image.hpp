@@ -12,11 +12,12 @@ namespace prog
     std::vector<std::vector<Color>> img;
   public:
     Image(int w, int h, const Color &fill = {255, 255, 255});
-    Image(Image* copy);
+    Image(const Image* copy);
+    
     ~Image();
     int width() const;
     int height() const;
-    Color &at(int x, int y);
+    Color &at(int x, int y);                       
     const Color &at(int x, int y) const;
     void changeColour(int x, int y, Color color);
   };

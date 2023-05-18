@@ -6,10 +6,15 @@ namespace prog {
         g = 0;
         b = 0;
     }
-    Color::Color(const Color& other) {
-        this->r = other.red();
-        this->g = other.green();
-        this->b = other.blue();
+    Color::Color(const Color* c) {
+        r = c->red();
+        g = c->green();
+        b = c->blue();
+    }
+    Color::Color(const Color& c) {
+        r = c.red();
+        g = c.green();
+        b = c.blue();
     }
     Color::Color(rgb_value r, rgb_value g, rgb_value b) {
         this->r = r;
@@ -22,7 +27,7 @@ namespace prog {
         this->b = (rgb_value) b;
     }
 
-    rgb_value Color::red() const{
+    rgb_value Color::red() const{             
         return r;
     }
     rgb_value Color::green() const{

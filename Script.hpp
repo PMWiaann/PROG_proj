@@ -15,7 +15,7 @@ namespace prog
     void run();
   private:
     // Current image.
-    Image *image;
+    Image* image;
     // Input stream for reading script commands.
     std::ifstream input;
   private:
@@ -33,7 +33,10 @@ namespace prog
     void fill(int x, int y, int w, int h, Color c);
     void h_mirror();
     void v_mirror();
-    void add(std::string filename, Color c, int x, int y);
+    void add(const std::string &filename, Color c, int x, int y);
+    void crop(int x, int y, int w, int h);
+    void rotate_left();
+    void rotate_right();
   };
 }
 #endif

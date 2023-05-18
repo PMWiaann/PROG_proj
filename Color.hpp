@@ -10,8 +10,9 @@ namespace prog
       // TODO: private fields required for color representation.
       rgb_value r,g,b;
     public:
-      Color();
-      Color(const Color& c);
+      Color();                                      //Default constructor 
+      Color(const Color* c);                        //copy constructor
+      Color(const Color& c);                        //another copy constructor
       Color(rgb_value r, rgb_value g, rgb_value b);
       Color(int r, int g, int b);
 

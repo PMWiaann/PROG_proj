@@ -2,31 +2,26 @@
 
 namespace prog
 {
-    Image::Image(Image* copy){
-        this->w = copy->w;
-        this->h = copy->h;
+  Image::Image(const Image *copy) {
+    w = copy->width();
+    h = copy->height();
 
-        std::vector<Color> line;
-        for(int i = 0; i < copy->w; i++){
-            line.push_back({0,0,0});
+    img.reserve(h); // Reserve capacity for rows
+
+    // Reserve capacity for each row and copy the values from the other object
+    for (const std::vector<Color>& row : copy->img) {
+        std::vector<Color> new_row;
+        new_row.reserve(w); // Reserve capacity for columns
+        for (const Color& pixel : row) {
+            new_row.push_back(pixel);
         }
-        for(int i = 0; i < copy->h; i++){
-            img.push_back(line);
-        }
-
-
-
-        for (int y = 0; y < copy->height(); y++) {
-            for (int x = 0; x < copy->width(); x++) {
-                Color newColour = copy->at(x,y);
-                this->changeColour(x,y,newColour);
-            }
-        }
-
+        img.push_back(new_row);
     }
+}
 
-  Image::Image(int w, int h, const Color &fill)
-  {
+
+
+  Image::Image(int w, int h, const Color &fill) {
       this->w = w;
       this->h = h;
 
@@ -38,6 +33,7 @@ namespace prog
           img.push_back(line);
       }
   }
+
   Image::~Image()
   {
   }
@@ -53,8 +49,8 @@ namespace prog
 
 
   Color& Image::at(int x, int y)
-  {
-    return img[y][x];
+  { 
+      return img[y][x];
   }
 
   const Color& Image::at(int x, int y) const
@@ -67,4 +63,4 @@ namespace prog
   void Image::changeColour(int x, int y, Color color){
       img[y][x] = color;
   }
-}
+};

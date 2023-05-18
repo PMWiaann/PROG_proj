@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <fstream>
 #include "Script.hpp"
 #include "PNG.hpp"
@@ -48,32 +49,55 @@ namespace prog {
                 save();
                 continue;
             } 
-            if( command == "invert"){
+            if (command == "invert"){
                 invert();
                 continue;
             }
-            if( command == "to_gray_scale"){
+            if (command == "to_gray_scale"){
                 to_gray_scale();
                 continue;
             }
-            if( command == "replace"){
+            if (command == "replace"){
                 int r1,g1,b1,r2,g2,b2;
                 input >> r1 >> g1 >> b1 >> r2 >> g2 >> b2;
                 replace({(rgb_value) r1,(rgb_value) g1,(rgb_value) b1},{(rgb_value) r2,(rgb_value) g2,(rgb_value) b2});
                 continue;
             }
-            if( command == "fill"){
+            if (command == "fill"){
                 int x,y,w,h, r,g,b;
                 input >> x >> y >> w >> h >> r >> g >> b;
                 fill(x,y,w,h,{r,g,b});
                 continue;
             }
-            if( command == "h_mirror"){
+            if (command == "h_mirror"){
                 h_mirror();
                 continue;
             }
-            if( command == "v_mirror"){
+            if (command == "v_mirror"){
                 v_mirror();
+                continue;
+            }
+            if (command == "add"){
+                string filename;
+                int x,y,  r,g,b;
+                input >> filename >> r >> g >> b >> x >> y;
+                Color c(r,g,b);
+                add(filename,c,x,y);
+                continue;
+            }
+            if (command == "crop"){
+                int x,y,w,h;
+                input >> x >> y >> w >> h;
+                crop(x,y,w,h);
+                continue;
+            }
+            if (command == "rotate_left"){
+                rotate_left();
+                continue;
+
+            }
+            if (command == "rotate_right"){
+                rotate_right();
                 continue;
             }
 
@@ -129,7 +153,7 @@ namespace prog {
     }
     void Script::replace(Color a, Color b) {
         for (int y = 0; y < image->height(); y++) {
-            for (int x = 0; x < image->width(); x++) {
+            for (int x = 0; x < image->width(); x++) {     
                 if (a==image->at(x,y)) image->changeColour(x, y, b);
             }
         }
@@ -141,23 +165,97 @@ namespace prog {
             }
         }
     }
-    void Script::h_mirror(){
-        Image tmp(image);
-        for (int y = 0; y < image->height(); y++) {
-            for (int x = 0; x < image->width(); x++) {
-                image->changeColour(x,y,tmp.at(image->width()-x,y));
-            }
-        }
-    }
-    void Script::v_mirror(){
-        Image tmp(image);
-        for (int y = 0; y < image->height(); y++) {
-            for (int x = 0; x < image->width(); x++) {
-                image->changeColour(x,y,tmp.at(x,image->height()-y));
-            }
-        }
-    }
-    void Script::add(std::string filename, Color c, int x, int y){
 
+
+    void Script::h_mirror() {
+        Image tmp = image;
+        int width = image->width();
+        int height = image->height();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width/2; x++) {
+                image->changeColour(x,y,tmp.at(width-x-1,y));
+                image->changeColour(width-x-1,y,tmp.at(x,y));
+            }
+        }
+    }
+
+
+    void Script::v_mirror() {
+        Image tmp = image;
+        int width = image->width();
+        int height = image->height();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                image->changeColour(x,y,tmp.at(x,height-y-1));
+                image->changeColour(x,height-y-1,tmp.at(x,y));
+            }
+        }
+    }
+
+
+
+    void Script::add(const string &filename, Color c, int x, int y){
+        Image* png_img = loadFromPNG(filename);
+        
+        for (int i = 0; i < png_img->height(); i++) {
+            for (int v = 0; v < png_img->width(); v++) {   // for every pixel in png_img
+                Color png_color = png_img->at(v,i);        // get its color
+
+                if (!(c == png_color)) {
+                    image->changeColour(x+v,y+i,png_color);    // if it isn't a neutral color, add pixel to image
+                }
+            }
+        }
+        delete png_img;
+    }
+
+
+    
+    void Script::crop(int x, int y, int w, int h) {
+        Image new_img(w,h);
+
+        for (int i = 0; i < h;i++){
+            for (int v = 0; v < w; v++) {               //for every pixel in the part that we want to crop 
+                Color pixel = image->at(x+v,y+i);       //take the color of the pixel
+                new_img.changeColour(v,i,pixel);        //store it in new_img
+            }
+        }
+        *image = new_img;                               //make current image pointer point to new_img
+    }
+
+
+
+    void Script::rotate_left() {
+        int height = image->height();
+        int width = image->width();
+
+        Image new_img(height,width);
+
+        for (int y = 0; y < height; ++y){
+            for (int x = 0; x < width; ++x){
+                Color pixel = image->at(x,y);
+                new_img.changeColour(y,width-x-1,pixel);
+            }
+        }
+        *image = new_img;
+    }
+
+
+
+    void Script::rotate_right() {
+        int height = image->height();
+        int width = image->width();
+
+        Image new_img(height,width);
+
+        for (int y = 0; y < height; ++y){
+            for (int x = 0; x < width; ++x){
+                Color pixel = image->at(x,y);
+                new_img.changeColour(height-y-1,x,pixel);
+            }
+        }
+        *image = new_img;
     }
 }
